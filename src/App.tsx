@@ -7,6 +7,7 @@ import EmergencyPage from './pages/EmergencyPage';
 import GuidesPage from './pages/GuidesPage';
 import AwarenessPage from './pages/AwarenessPage';
 import ContactPage from './pages/ContactPage';
+import TermsPage from './pages/TermsPage';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/guides" element={<GuidesPage />} />
           <Route path="/awareness" element={<AwarenessPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/terms" element={<TermsPage />} />
         </Routes>
       </Layout>
     </Router>

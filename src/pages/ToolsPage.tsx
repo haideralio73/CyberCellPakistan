@@ -89,10 +89,10 @@ export default function ToolsPage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            Free Security Tools Download Center
+            🔐 Free Security Tools Download Center
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Essential cybersecurity tools to protect yourself online. All tools are free and recommended by security experts.
+            Essential cybersecurity tools curated by our Software Engineering team. All tools are free, verified, and recommended by security experts.
           </p>
         </motion.div>
 

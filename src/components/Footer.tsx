@@ -39,6 +39,7 @@ export default function Footer() {
               <li><Link to="/emergency" className="text-gray-400 hover:text-cyan-400 transition-colors">Emergency Help</Link></li>
               <li><Link to="/guides" className="text-gray-400 hover:text-cyan-400 transition-colors">Safety Guides</Link></li>
               <li><Link to="/awareness" className="text-gray-400 hover:text-cyan-400 transition-colors">Awareness Center</Link></li>
+              <li><Link to="/terms" className="text-gray-400 hover:text-cyan-400 transition-colors">Terms & Conditions</Link></li>
             </ul>
           </div>
 

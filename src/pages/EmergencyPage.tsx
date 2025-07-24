@@ -105,10 +105,10 @@ export default function EmergencyPage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-red-400 to-pink-400 bg-clip-text text-transparent">
-            Emergency & Legal Helpline Directory
+            🚨 Emergency & Legal Helpline Directory
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Quick access to emergency services, law enforcement, and specialized support across Pakistan.
+            Comprehensive directory of emergency services, law enforcement, and specialized support across Pakistan. Compiled by our research team.
           </p>
         </motion.div>
 
