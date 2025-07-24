@@ -180,10 +180,10 @@ export default function GuidesPage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
-            What To Do in Cases Of...
+            📚 What To Do in Cases Of...
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Interactive guides for handling different types of cyber threats. Each guide provides step-by-step instructions.
+            Interactive guides developed by our cybersecurity experts for handling different types of cyber threats. Each guide provides step-by-step instructions.
           </p>
         </motion.div>
 
