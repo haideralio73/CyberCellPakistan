@@ -57,7 +57,7 @@ export default function MatrixBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 opacity-10"
+      className="fixed inset-0 z-0 opacity-15"
       style={{ pointerEvents: 'none' }}
     />
   );

@@ -32,10 +32,10 @@ export default function ContactPage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            Contact Us
+            📞 Contact Our Team
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Get in touch with our support team. We're here to help you with any cybersecurity concerns or questions.
+            Get in touch with our student-led cybersecurity team. We're here to help you with any cybersecurity concerns or questions at affordable rates.
           </p>
         </motion.div>
 

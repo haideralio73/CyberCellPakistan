@@ -9,11 +9,11 @@ export default function Header() {
 
   const navigation = [
     { name: 'Home', href: '/' },
-    { name: 'Security Tools', href: '/tools' },
-    { name: 'Emergency Help', href: '/emergency' },
-    { name: 'Safety Guides', href: '/guides' },
-    { name: 'Awareness', href: '/awareness' },
-    { name: 'Contact', href: '/contact' },
+    { name: '🔐 Tools', href: '/tools' },
+    { name: '🚨 Emergency', href: '/emergency' },
+    { name: '📚 Guides', href: '/guides' },
+    { name: '🎓 Awareness', href: '/awareness' },
+    { name: '📞 Contact', href: '/contact' },
   ];
 
   return (

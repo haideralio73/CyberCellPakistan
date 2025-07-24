@@ -505,10 +505,10 @@ For more information, visit: www.cybercellpakistan.org
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-            Awareness & Education Center
+            🎓 Awareness & Education Center
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Stay informed and protected with our comprehensive cybersecurity education resources.
+            Stay informed and protected with our comprehensive cybersecurity education resources, researched and compiled by Software Engineering students.
           </p>
         </motion.div>
 
