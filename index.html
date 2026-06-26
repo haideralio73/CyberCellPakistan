@@ -5,8 +5,71 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CyberCellPakistan - Complete Cybersecurity Platform</title>
+    
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Pakistan's Digital Defense Force - Protecting citizens from cyber threats through education, tools, and support." />
+    <meta name="keywords" content="cybersecurity, Pakistan, digital security, cyber crime, online safety, security tools, cyber awareness" />
+    <meta name="author" content="CyberCellPakistan" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="color-scheme" content="dark" />
+    
+    <!-- Open Graph tags for social sharing -->
+    <meta property="og:title" content="CyberCellPakistan - Complete Cybersecurity Platform" />
+    <meta property="og:description" content="Pakistan's Digital Defense Force - Protecting citizens from cyber threats through education, tools, and support." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:url" content="https://cybercellpakistan.org" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CyberCellPakistan" />
+    
+    <!-- Twitter Card tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CyberCellPakistan - Complete Cybersecurity Platform" />
+    <meta name="twitter:description" content="Pakistan's Digital Defense Force - Protecting citizens from cyber threats through education, tools, and support." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <meta name="twitter:site" content="@cybercell_pakistan" />
+    
+    <!-- Structured Data for Rich Results -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "CyberCellPakistan",
+        "url": "https://cybercellpakistan.org",
+        "logo": "https://cybercellpakistan.org/logo.png",
+        "description": "Pakistan's Digital Defense Force - Protecting citizens from cyber threats through education, tools, and support.",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+92-321-9848276",
+          "contactType": "customer service",
+          "availableLanguage": ["English", "Urdu"]
+        },
+        "sameAs": [
+          "https://instagram.com/cybercell_pakistan"
+        ]
+      }
+    </script>
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body>
+    <div id="static-splash" style="
+      position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+      background:#101624;
+      transition:opacity 1s;
+    ">
+      <div style="text-align:center;">
+        <svg width="80" height="80" fill="none" viewBox="0 0 24 24" stroke='#22d3ee' stroke-width='2'>
+          <path stroke-linecap='round' stroke-linejoin='round' d='M12 3L2 9l10 6 10-6-10-6zm0 13v5m-4-4v4m8-4v4'/>
+        </svg>
+        <h1 style="color:white;font-size:2rem;font-weight:800;margin:1.5rem 0 0.5rem;">
+          CyberCell <span style='color:#22d3ee'>Pakistan</span>
+        </h1>
+        <p style="color:#a0aec0;font-size:1.1rem;font-weight:500;">Pakistan's Digital Defense Force</p>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

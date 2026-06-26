@@ -4,6 +4,8 @@ import { BookOpen, Download, Users, Shield, AlertTriangle, Heart, Smartphone, Ch
 
 export default function AwarenessPage() {
   const [expandedTopic, setExpandedTopic] = useState<number | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
 
   const topics = [
     {
@@ -60,6 +62,58 @@ export default function AwarenessPage() {
       }
     },
     {
+      icon: Shield,
+      title: 'Advanced Password Security and Two-Factor Authentication',
+      description: 'Master the art of creating unbreakable passwords and implementing robust account security.',
+      category: 'Account Security',
+      readTime: '8 min read',
+      detailedContent: {
+        introduction: 'Weak passwords are the leading cause of account breaches. Learn how to create strong passwords and implement additional security layers to protect your digital accounts.',
+        sections: [
+          {
+            title: 'Creating Strong Passwords',
+            content: [
+              'Use at least 12 characters with mixed case, numbers, and symbols',
+              'Create unique passwords for each account - never reuse passwords',
+              'Use passphrases: combine 4-6 random words with numbers/symbols',
+              'Avoid personal information like names, birthdays, or addresses',
+              'Consider using a password manager for secure generation and storage'
+            ]
+          },
+          {
+            title: 'Two-Factor Authentication (2FA) Setup',
+            content: [
+              'Enable 2FA on all banking, email, and social media accounts',
+              'Use authenticator apps like Google Authenticator or Authy',
+              'Avoid SMS-based 2FA when possible (SIM swapping attacks)',
+              'Keep backup codes in a secure location',
+              'Regularly review and update your 2FA settings'
+            ]
+          },
+          {
+            title: 'Password Manager Benefits',
+            content: [
+              'Automatically generates strong, unique passwords',
+              'Securely stores all your passwords in one encrypted location',
+              'Auto-fills login forms to prevent phishing attacks',
+              'Provides security audit of weak or reused passwords',
+              'Works across all your devices with cloud sync'
+            ]
+          },
+          {
+            title: 'Security Best Practices',
+            content: [
+              'Change passwords immediately after any security breach',
+              'Never share passwords via email, SMS, or phone calls',
+              'Use different passwords for personal and work accounts',
+              'Regularly review account activity for suspicious login attempts',
+              'Enable login notifications for all important accounts'
+            ]
+          }
+        ]
+      }
+    },
+    {
       icon: Heart,
       title: 'Fake Job Ads and Romance Scams Awareness',
       description: 'Protect yourself from employment fraud and online dating scams targeting vulnerable individuals.',
@@ -97,15 +151,57 @@ export default function AwarenessPage() {
               'Don\'t send money or gifts to online relationships',
               'Trust your instincts if something feels wrong'
             ]
+          }
+        ]
+      }
+    },
+    {
+      icon: Users,
+      title: 'Social Media Safety and Privacy Protection',
+      description: 'Learn how to protect your privacy and stay safe on social media platforms.',
+      category: 'Digital Privacy',
+      readTime: '6 min read',
+      detailedContent: {
+        introduction: 'Social media platforms are a breeding ground for cyber threats, privacy violations, and social engineering attacks. Understanding how to protect yourself is crucial in today\'s digital world.',
+        sections: [
+          {
+            title: 'Privacy Settings Best Practices',
+            content: [
+              'Set all profiles to private or friends-only',
+              'Review and limit who can see your posts and photos',
+              'Disable location sharing and tagging',
+              'Control who can send you friend requests',
+              'Regularly review and clean your friends list'
+            ]
           },
           {
-            title: 'Recovery Steps',
+            title: 'Common Social Media Threats',
             content: [
-              'Stop all communication with the scammer',
-              'Report to FIA Cybercrime Wing',
-              'Contact your bank if money was sent',
-              'Report fake profiles to social media platforms',
-              'Seek emotional support from trusted friends/family'
+              'Fake profiles and impersonation accounts',
+              'Oversharing leading to stalking or harassment',
+              'Social engineering through personal information',
+              'Malicious links disguised as interesting content',
+              'Data mining and targeted advertising'
+            ]
+          },
+          {
+            title: 'Content Sharing Guidelines',
+            content: [
+              'Never share personal information (address, phone, ID numbers)',
+              'Be careful with photos that reveal your location',
+              'Think twice before sharing financial information',
+              'Avoid posting about vacations until you return',
+              'Use strong, unique passwords for each platform'
+            ]
+          },
+          {
+            title: 'Dealing with Online Harassment',
+            content: [
+              'Block and report abusive users immediately',
+              'Document all harassment with screenshots',
+              'Report to platform administrators',
+              'Contact law enforcement for serious threats',
+              'Seek support from CyberCellPakistan for guidance'
             ]
           }
         ]
@@ -113,51 +209,155 @@ export default function AwarenessPage() {
     },
     {
       icon: Smartphone,
-      title: 'Social Media Safety (Facebook, Instagram, TikTok)',
-      description: 'Privacy settings, safe sharing practices, and avoiding common social media threats.',
-      category: 'Social Media',
-      readTime: '6 min read',
+      title: 'Mobile Device Security and App Safety',
+      description: 'Protect your smartphone and tablet from malware, data theft, and privacy breaches.',
+      category: 'Device Security',
+      readTime: '8 min read',
       detailedContent: {
-        introduction: 'Social media platforms are integral to Pakistani digital life, but they also present significant privacy and security risks. Learn how to protect yourself while staying connected.',
+        introduction: 'Mobile devices contain our most sensitive information - from banking apps to personal photos. Securing your smartphone is essential for protecting your digital life.',
         sections: [
           {
-            title: 'Essential Privacy Settings',
+            title: 'Device Security Fundamentals',
             content: [
-              'Set profile to private/friends only',
-              'Disable location tracking and check-ins',
-              'Review and limit app permissions',
-              'Turn off facial recognition features',
-              'Disable public search visibility'
+              'Use strong PINs, passwords, or biometric locks',
+              'Enable automatic screen lock after 1-2 minutes',
+              'Keep your device\'s operating system updated',
+              'Install apps only from official app stores',
+              'Enable "Find My Device" features'
             ]
           },
           {
-            title: 'Safe Sharing Practices',
+            title: 'App Security Best Practices',
             content: [
-              'Never share personal documents or ID cards',
-              'Avoid posting real-time location updates',
-              'Don\'t share family photos with strangers',
-              'Be cautious about sharing financial success',
-              'Think before posting - content can be screenshot'
+              'Review app permissions before installing',
+              'Don\'t grant unnecessary permissions to apps',
+              'Regularly review and revoke unused permissions',
+              'Use app lock for sensitive applications',
+              'Be cautious with apps requesting admin access'
             ]
           },
           {
-            title: 'Common Social Media Threats',
+            title: 'Public WiFi and Network Security',
             content: [
-              'Fake friend requests from scammers',
-              'Phishing links in messages and comments',
-              'Romance scams through dating features',
-              'Identity theft through oversharing',
-              'Cyberbullying and harassment'
+              'Avoid using public WiFi for banking or shopping',
+              'Use VPN when connecting to public networks',
+              'Turn off WiFi and Bluetooth when not in use',
+              'Be cautious with free WiFi hotspots',
+              'Use mobile data for sensitive transactions'
             ]
           },
           {
-            title: 'Platform-Specific Tips',
+            title: 'Data Backup and Recovery',
             content: [
-              'Facebook: Use two-factor authentication, review login alerts',
-              'Instagram: Be wary of fake verification badges',
-              'TikTok: Limit who can message you, report inappropriate content',
-              'WhatsApp: Enable disappearing messages for sensitive chats',
-              'Twitter: Protect your tweets, limit who can tag you'
+              'Regularly backup important data to cloud or computer',
+              'Use encrypted backup solutions',
+              'Keep backup of contacts and important documents',
+              'Test your backup and recovery process',
+              'Have a plan for device loss or theft'
+            ]
+          }
+        ]
+      }
+    },
+    {
+      icon: Shield,
+      title: 'Online Banking and Financial Security',
+      description: 'Secure your financial transactions and protect your banking information online.',
+      category: 'Financial Security',
+      readTime: '7 min read',
+      detailedContent: {
+        introduction: 'Online banking and digital payments have become essential, but they also present significant security risks. Understanding how to protect your financial information is crucial.',
+        sections: [
+          {
+            title: 'Secure Banking Practices',
+            content: [
+              'Use official banking apps from app stores only',
+              'Never share OTPs, PINs, or passwords with anyone',
+              'Log out from banking apps after each session',
+              'Use strong, unique passwords for banking accounts',
+              'Enable two-factor authentication wherever possible'
+            ]
+          },
+          {
+            title: 'Recognizing Banking Scams',
+            content: [
+              'Banks never ask for passwords via SMS or email',
+              'Be suspicious of urgent account verification requests',
+              'Don\'t click links in banking-related messages',
+              'Verify sender numbers and email addresses',
+              'Contact bank directly using official numbers'
+            ]
+          },
+          {
+            title: 'Digital Payment Security',
+            content: [
+              'Use secure payment gateways for online shopping',
+              'Avoid saving payment information on websites',
+              'Monitor bank statements regularly for unauthorized transactions',
+              'Use virtual cards for online purchases when possible',
+              'Be cautious with QR code payments'
+            ]
+          },
+          {
+            title: 'What to Do If Compromised',
+            content: [
+              'Immediately contact your bank\'s fraud department',
+              'Change all banking passwords and PINs',
+              'Monitor accounts for suspicious activity',
+              'File complaint with FIA Cybercrime Wing',
+              'Consider freezing affected accounts temporarily'
+            ]
+          }
+        ]
+      }
+    },
+    {
+      icon: BookOpen,
+      title: 'Digital Privacy and Data Protection',
+      description: 'Learn how to protect your personal data and maintain privacy in the digital age.',
+      category: 'Privacy Protection',
+      readTime: '6 min read',
+      detailedContent: {
+        introduction: 'In today\'s connected world, your personal data is constantly being collected, shared, and potentially misused. Understanding digital privacy is essential for protecting your identity.',
+        sections: [
+          {
+            title: 'Understanding Data Collection',
+            content: [
+              'Be aware of what data apps and websites collect',
+              'Read privacy policies before using services',
+              'Understand how your data might be used',
+              'Know your rights regarding personal data',
+              'Be cautious with data sharing permissions'
+            ]
+          },
+          {
+            title: 'Protecting Personal Information',
+            content: [
+              'Use strong, unique passwords for all accounts',
+              'Enable two-factor authentication everywhere possible',
+              'Be careful with personal information on forms',
+              'Use privacy-focused browsers and search engines',
+              'Regularly review and delete unused accounts'
+            ]
+          },
+          {
+            title: 'Browser and Internet Privacy',
+            content: [
+              'Use incognito/private browsing for sensitive searches',
+              'Clear browsing history and cookies regularly',
+              'Use ad blockers and privacy extensions',
+              'Be cautious with browser extensions',
+              'Consider using VPN for enhanced privacy'
+            ]
+          },
+          {
+            title: 'Managing Digital Footprint',
+            content: [
+              'Regularly search for your name online',
+              'Request data deletion from unused services',
+              'Be mindful of what you post publicly',
+              'Use aliases for non-essential accounts',
+              'Monitor your digital presence regularly'
             ]
           }
         ]
@@ -165,51 +365,123 @@ export default function AwarenessPage() {
     },
     {
       icon: Users,
-      title: 'Cyber Hygiene Guide for Parents & Teens',
-      description: 'Essential digital safety practices for families, including parental controls and teen education.',
+      title: 'Family Safety and Children\'s Online Protection',
+      description: 'Comprehensive guide to protecting your family, especially children, from online threats and inappropriate content.',
       category: 'Family Safety',
-      readTime: '8 min read',
+      readTime: '10 min read',
       detailedContent: {
-        introduction: 'Digital safety is a family responsibility. Parents and teens must work together to create a safe online environment while maintaining trust and open communication.',
+        introduction: 'Children are particularly vulnerable to online threats. As parents and guardians, understanding how to protect your family in the digital world is crucial for their safety and well-being.',
         sections: [
           {
-            title: 'For Parents: Setting Up Protection',
+            title: 'Setting Up Parental Controls',
             content: [
-              'Install parental control software on devices',
-              'Set up safe search on all browsers',
-              'Monitor app downloads and usage',
-              'Create family media agreements',
-              'Regularly check browser history and social media'
+              'Enable built-in parental controls on all devices',
+              'Use third-party parental control software for comprehensive protection',
+              'Set time limits for device usage and specific apps',
+              'Block inappropriate websites and content categories',
+              'Monitor online activities without invading privacy'
             ]
           },
           {
-            title: 'For Teens: Online Safety Rules',
+            title: 'Teaching Digital Literacy to Children',
             content: [
-              'Never share personal information with strangers',
-              'Think before posting - digital footprints are permanent',
-              'Report cyberbullying to trusted adults',
-              'Don\'t meet online friends in person without parent approval',
-              'Use strong, unique passwords for all accounts'
+              'Explain the concept of online strangers and privacy',
+              'Teach children to never share personal information online',
+              'Show them how to identify fake news and misinformation',
+              'Encourage critical thinking about online content',
+              'Discuss the permanence of online posts and actions'
             ]
           },
           {
-            title: 'Family Communication Strategies',
+            title: 'Gaming Safety for Children',
             content: [
-              'Have regular conversations about online experiences',
-              'Create an open environment for reporting problems',
-              'Educate about consequences of digital actions',
-              'Lead by example with your own digital behavior',
-              'Stay updated on latest apps and trends'
+              'Research games before allowing children to play',
+              'Enable chat restrictions and friend request limitations',
+              'Monitor in-game purchases and spending',
+              'Set up family accounts with spending limits',
+              'Teach children about online gaming etiquette'
             ]
           },
           {
-            title: 'Warning Signs to Watch For',
+            title: 'Social Media Safety for Teens',
             content: [
-              'Secretive behavior about online activities',
-              'Unexpected gifts or money',
-              'Emotional distress after device use',
-              'Withdrawal from family and friends',
-              'Changes in sleep or eating patterns'
+              'Set age-appropriate social media accounts',
+              'Review privacy settings together regularly',
+              'Discuss the dangers of oversharing personal information',
+              'Teach teens to recognize online grooming and manipulation',
+              'Encourage open communication about online experiences'
+            ]
+          },
+          {
+            title: 'Emergency Response for Family',
+            content: [
+              'Create family emergency contact lists',
+              'Teach children how to report inappropriate behavior',
+              'Establish family rules for online behavior',
+              'Have regular family discussions about online safety',
+              'Know how to report cyberbullying and harassment'
+            ]
+          }
+        ]
+      }
+    },
+    {
+      icon: BookOpen,
+      title: 'Media Literacy and Fake News Detection',
+      description: 'Learn to identify misinformation, fake news, and develop critical thinking skills for the digital age.',
+      category: 'Media Literacy',
+      readTime: '9 min read',
+      detailedContent: {
+        introduction: 'In the age of social media and instant information sharing, distinguishing between fact and fiction has become increasingly challenging. Media literacy is essential for making informed decisions.',
+        sections: [
+          {
+            title: 'Identifying Fake News Characteristics',
+            content: [
+              'Check for sensationalist headlines with emotional language',
+              'Look for spelling and grammatical errors in professional content',
+              'Verify if the story appears on multiple reputable sources',
+              'Check the publication date and relevance to current events',
+              'Examine the author\'s credentials and expertise'
+            ]
+          },
+          {
+            title: 'Fact-Checking Techniques',
+            content: [
+              'Use fact-checking websites like Snopes, FactCheck.org, or AFP Fact Check',
+              'Cross-reference information across multiple reliable sources',
+              'Check original sources and primary documents when possible',
+              'Look for bias in reporting and presentation of facts',
+              'Verify statistics and data with official sources'
+            ]
+          },
+          {
+            title: 'Social Media Misinformation Tactics',
+            content: [
+              'Beware of posts that trigger strong emotional reactions',
+              'Check if images are being used out of context',
+              'Verify if videos are edited or manipulated',
+              'Look for coordinated sharing patterns and bot activity',
+              'Be cautious of posts claiming "exclusive" or "secret" information'
+            ]
+          },
+          {
+            title: 'Developing Critical Thinking Skills',
+            content: [
+              'Question the source and motivation behind information',
+              'Consider multiple perspectives on controversial topics',
+              'Recognize your own biases and confirmation bias',
+              'Evaluate evidence quality and methodology',
+              'Practice healthy skepticism without becoming cynical'
+            ]
+          },
+          {
+            title: 'Teaching Media Literacy to Others',
+            content: [
+              'Share fact-checking resources with friends and family',
+              'Model critical thinking in your own social media posts',
+              'Encourage others to verify information before sharing',
+              'Discuss media literacy concepts with children and students',
+              'Report fake news and misinformation when you encounter it'
             ]
           }
         ]
@@ -217,103 +489,61 @@ export default function AwarenessPage() {
     },
     {
       icon: Shield,
-      title: 'Password Security and Two-Factor Authentication',
-      description: 'Create strong passwords, use password managers, and secure your accounts with 2FA.',
-      category: 'Account Security',
-      readTime: '4 min read',
+      title: 'Workplace Cybersecurity and Remote Work Safety',
+      description: 'Essential security practices for protecting company data and maintaining security while working remotely.',
+      category: 'Workplace Security',
+      readTime: '11 min read',
       detailedContent: {
-        introduction: 'Weak passwords are the easiest way for hackers to access your accounts. Learn how to create unbreakable passwords and add extra security layers.',
+        introduction: 'With the rise of remote work and digital transformation, workplace cybersecurity has become more critical than ever. Both employees and employers must understand their roles in protecting sensitive company information.',
         sections: [
           {
-            title: 'Creating Strong Passwords',
+            title: 'Employee Security Responsibilities',
             content: [
-              'Use at least 12 characters with mix of letters, numbers, symbols',
-              'Avoid personal information like names, birthdays, phone numbers',
-              'Use unique passwords for each account',
-              'Consider passphrases: "Coffee@Lahore2024!" instead of "password123"',
-              'Update passwords regularly, especially after data breaches'
+              'Never share work credentials with family or friends',
+              'Use company-provided devices and software when possible',
+              'Report suspicious emails or security incidents immediately',
+              'Follow company password policies and security guidelines',
+              'Lock devices when stepping away from your workspace'
             ]
           },
           {
-            title: 'Password Manager Benefits',
+            title: 'Secure Remote Work Practices',
             content: [
-              'Generates strong, unique passwords automatically',
-              'Stores passwords securely with encryption',
-              'Syncs across all your devices',
-              'Alerts you to weak or reused passwords',
-              'Saves time with auto-fill features'
+              'Use VPN connections for accessing company resources',
+              'Avoid using public WiFi for work-related activities',
+              'Keep work and personal devices and accounts separate',
+              'Use secure file sharing and collaboration tools',
+              'Regularly backup important work files securely'
             ]
           },
           {
-            title: 'Two-Factor Authentication (2FA)',
+            title: 'Data Protection and Privacy',
             content: [
-              'Adds extra security layer beyond passwords',
-              'Use authenticator apps instead of SMS when possible',
-              'Enable 2FA on all important accounts (email, banking, social media)',
-              'Keep backup codes in a safe place',
-              'Consider hardware security keys for maximum protection'
+              'Understand what company data you can and cannot share',
+              'Use encryption for sensitive files and communications',
+              'Be cautious with screen sharing and video calls',
+              'Properly dispose of or return company devices',
+              'Follow data retention and deletion policies'
             ]
           },
           {
-            title: 'Account Recovery Planning',
+            title: 'Incident Response and Reporting',
             content: [
-              'Set up recovery email and phone number',
-              'Keep security questions answers private',
-              'Regularly review account access and permissions',
-              'Monitor login alerts and suspicious activity',
-              'Have a plan for account compromise situations'
-            ]
-          }
-        ]
-      }
-    },
-    {
-      icon: AlertTriangle,
-      title: 'Recognizing Deepfakes and Manipulated Media',
-      description: 'How to identify artificially generated content and protect against misinformation.',
-      category: 'Media Literacy',
-      readTime: '6 min read',
-      detailedContent: {
-        introduction: 'Deepfakes and manipulated media are becoming increasingly sophisticated. Learning to identify fake content is crucial for making informed decisions and avoiding manipulation.',
-        sections: [
-          {
-            title: 'What Are Deepfakes?',
-            content: [
-              'AI-generated videos that swap faces or voices',
-              'Can make anyone appear to say or do anything',
-              'Often used for misinformation, fraud, or harassment',
-              'Technology is becoming more accessible and realistic',
-              'Particularly dangerous during elections or crises'
+              'Know your company\'s security incident reporting procedures',
+              'Document security incidents with timestamps and details',
+              'Preserve evidence without compromising security',
+              'Cooperate with IT security investigations',
+              'Learn from security incidents to prevent future occurrences'
             ]
           },
           {
-            title: 'How to Spot Deepfakes',
+            title: 'Security Awareness Training',
             content: [
-              'Look for unnatural eye movements or blinking patterns',
-              'Check for inconsistent lighting or shadows',
-              'Notice if lip movements don\'t match speech perfectly',
-              'Watch for glitches around hairlines or face edges',
-              'Be suspicious of dramatic or controversial content'
-            ]
-          },
-          {
-            title: 'Verification Techniques',
-            content: [
-              'Reverse image search to find original sources',
-              'Check multiple reliable news sources',
-              'Look for official statements from involved parties',
-              'Use fact-checking websites and tools',
-              'Consider the source and their motivations'
-            ]
-          },
-          {
-            title: 'Protecting Yourself',
-            content: [
-              'Don\'t share suspicious content without verification',
-              'Educate family and friends about deepfakes',
-              'Report fake content to platforms',
-              'Be extra cautious during sensitive times (elections, etc.)',
-              'Support media literacy education in your community'
+              'Participate in regular security awareness programs',
+              'Stay updated on latest cybersecurity threats and trends',
+              'Share security knowledge with colleagues',
+              'Practice security drills and simulations',
+              'Report security policy violations or concerns'
             ]
           }
         ]
@@ -321,51 +551,61 @@ export default function AwarenessPage() {
     },
     {
       icon: Smartphone,
-      title: 'Mobile Device Security Best Practices',
-      description: 'Secure your smartphone and tablet against malware, theft, and unauthorized access.',
-      category: 'Mobile Security',
-      readTime: '5 min read',
+      title: 'IoT Security and Smart Home Protection',
+      description: 'Secure your smart devices, home automation systems, and connected appliances from cyber threats.',
+      category: 'Device Security',
+      readTime: '9 min read',
       detailedContent: {
-        introduction: 'Mobile devices contain our most personal information and are constant targets for cybercriminals. Proper mobile security is essential for protecting your digital life.',
+        introduction: 'Smart home devices, security cameras, and IoT appliances are becoming increasingly common in Pakistani households. However, these devices can be vulnerable to hacking and privacy breaches if not properly secured.',
         sections: [
           {
-            title: 'Device Lock and Access Control',
+            title: 'Common IoT Security Vulnerabilities',
             content: [
-              'Use strong PINs, passwords, or biometric locks',
-              'Enable automatic lock after short idle time',
-              'Set up remote wipe capabilities',
-              'Use app-specific locks for sensitive applications',
-              'Disable lock screen notifications for private apps'
+              'Default passwords that are never changed',
+              'Unencrypted data transmission between devices',
+              'Outdated firmware and security patches',
+              'Weak authentication and authorization systems',
+              'Lack of network segmentation for IoT devices'
             ]
           },
           {
-            title: 'App Security Practices',
+            title: 'Securing Smart Home Devices',
             content: [
-              'Download apps only from official stores',
-              'Read app permissions carefully before installing',
-              'Keep apps updated to latest versions',
-              'Uninstall apps you no longer use',
-              'Use reputable antivirus software'
+              'Change default passwords immediately after setup',
+              'Use strong, unique passwords for each device',
+              'Enable two-factor authentication where available',
+              'Keep firmware updated on all smart devices',
+              'Disable unnecessary features and permissions'
             ]
           },
           {
-            title: 'Network and Communication Security',
+            title: 'Network Security for IoT',
             content: [
-              'Avoid public WiFi for sensitive activities',
-              'Use VPN when connecting to public networks',
-              'Enable encryption for messaging apps',
-              'Be cautious with Bluetooth connections',
-              'Turn off WiFi and Bluetooth when not needed'
+              'Create a separate WiFi network for IoT devices',
+              'Use WPA3 encryption for your WiFi network',
+              'Implement network segmentation and VLANs',
+              'Monitor network traffic for suspicious activity',
+              'Use a firewall to control device communications'
             ]
           },
           {
-            title: 'Data Protection and Backup',
+            title: 'Privacy Protection for Smart Devices',
             content: [
-              'Regularly backup important data',
-              'Use cloud storage with strong encryption',
-              'Enable automatic OS security updates',
-              'Encrypt device storage when possible',
-              'Regularly review and clean stored data'
+              'Review and limit data collection permissions',
+              'Disable location tracking when not needed',
+              'Use local storage instead of cloud when possible',
+              'Regularly review device privacy settings',
+              'Be cautious with voice assistants and cameras'
+            ]
+          },
+          {
+            title: 'Smart Device Best Practices',
+            content: [
+              'Research device security before purchasing',
+              'Buy from reputable manufacturers with good security track records',
+              'Disconnect devices when not in use',
+              'Monitor device behavior for unusual activity',
+              'Have a plan for device compromise or malfunction'
             ]
           }
         ]
@@ -373,51 +613,123 @@ export default function AwarenessPage() {
     },
     {
       icon: Shield,
-      title: 'Safe Online Shopping and Banking',
-      description: 'Protect yourself while making online purchases and managing your finances digitally.',
-      category: 'Financial Security',
-      readTime: '7 min read',
+      title: 'Ransomware and Malware Protection',
+      description: 'Learn to prevent, detect, and respond to ransomware attacks and malicious software infections.',
+      category: 'Threat Protection',
+      readTime: '10 min read',
       detailedContent: {
-        introduction: 'Online shopping and banking offer convenience but also present significant security risks. Learn how to protect your financial information while enjoying digital services.',
+        introduction: 'Ransomware attacks have become increasingly sophisticated and costly, affecting individuals, businesses, and government institutions worldwide. Understanding how to protect against these threats is crucial.',
         sections: [
           {
-            title: 'Safe Online Shopping Practices',
+            title: 'Understanding Ransomware',
             content: [
-              'Shop only on secure websites (look for HTTPS and padlock icon)',
-              'Use reputable e-commerce platforms and verified sellers',
-              'Read reviews and check seller ratings',
-              'Avoid deals that seem too good to be true',
-              'Use secure payment methods like credit cards or PayPal'
+              'Ransomware encrypts your files and demands payment for decryption',
+              'Attackers often target backup systems to prevent recovery',
+              'Ransomware can spread through networks and shared drives',
+              'Attackers may threaten to leak sensitive data if payment is refused',
+              'Ransomware attacks often start with phishing emails or compromised websites'
             ]
           },
           {
-            title: 'Banking Security Measures',
+            title: 'Prevention Strategies',
             content: [
-              'Always type bank URL directly, never click email links',
-              'Use bank\'s official mobile app instead of browser when possible',
-              'Enable account alerts for all transactions',
-              'Never share OTPs, PINs, or passwords with anyone',
-              'Log out completely after each banking session'
+              'Keep all software and operating systems updated',
+              'Use reputable antivirus and anti-malware software',
+              'Enable automatic updates for security patches',
+              'Be extremely cautious with email attachments and links',
+              'Use application whitelisting to prevent unauthorized software execution'
             ]
           },
           {
-            title: 'Payment Protection Strategies',
+            title: 'Backup and Recovery Planning',
             content: [
-              'Use virtual credit card numbers when available',
-              'Set up transaction limits and alerts',
-              'Monitor bank statements regularly',
-              'Use separate cards for online and offline purchases',
-              'Consider using digital wallets for added security'
+              'Maintain offline backups of critical data',
+              'Use the 3-2-1 backup rule: 3 copies, 2 different media, 1 offsite',
+              'Test backup and recovery procedures regularly',
+              'Keep backup systems disconnected from main networks',
+              'Document recovery procedures and contact information'
             ]
           },
           {
-            title: 'Red Flags to Avoid',
+            title: 'Detection and Response',
             content: [
-              'Websites asking for unnecessary personal information',
-              'Unsecured payment pages (no HTTPS)',
-              'Pressure tactics or limited-time offers',
-              'Requests for wire transfers or cryptocurrency payments',
-              'Sellers who won\'t provide contact information'
+              'Monitor for unusual file extensions and encryption activities',
+              'Watch for suspicious network traffic and file access patterns',
+              'Have an incident response plan ready',
+              'Isolate infected systems immediately',
+              'Contact cybersecurity professionals for assistance'
+            ]
+          },
+          {
+            title: 'What to Do If Infected',
+            content: [
+              'Disconnect infected devices from the network immediately',
+              'Do not pay the ransom without consulting experts',
+              'Document the attack with screenshots and timestamps',
+              'Contact law enforcement and cybersecurity authorities',
+              'Restore systems from clean backups after threat removal'
+            ]
+          }
+        ]
+      }
+    },
+    {
+      icon: Shield,
+      title: 'Cloud Security and Data Protection',
+      description: 'Secure your cloud-based services, storage, and applications while maintaining data privacy and compliance.',
+      category: 'Cloud Security',
+      readTime: '11 min read',
+      detailedContent: {
+        introduction: 'Cloud services offer convenience and scalability, but they also introduce new security challenges. Understanding how to protect your data in the cloud is essential for both personal and business use.',
+        sections: [
+          {
+            title: 'Cloud Service Security Fundamentals',
+            content: [
+              'Choose reputable cloud service providers with strong security track records',
+              'Enable multi-factor authentication on all cloud accounts',
+              'Use strong, unique passwords for cloud services',
+              'Regularly review and audit cloud access permissions',
+              'Monitor cloud service usage for unusual activity'
+            ]
+          },
+          {
+            title: 'Data Encryption and Privacy',
+            content: [
+              'Use end-to-end encryption for sensitive data',
+              'Enable encryption at rest and in transit',
+              'Implement client-side encryption for highly sensitive information',
+              'Understand your cloud provider\'s encryption policies',
+              'Use encryption keys that you control when possible'
+            ]
+          },
+          {
+            title: 'Access Control and Identity Management',
+            content: [
+              'Implement role-based access control (RBAC)',
+              'Use single sign-on (SSO) with enterprise identity providers',
+              'Regularly review and revoke unnecessary access permissions',
+              'Implement just-in-time access for temporary permissions',
+              'Use privileged access management for administrative accounts'
+            ]
+          },
+          {
+            title: 'Compliance and Regulatory Requirements',
+            content: [
+              'Understand data residency and sovereignty requirements',
+              'Ensure cloud services meet industry compliance standards',
+              'Implement data retention and deletion policies',
+              'Monitor for compliance violations and audit requirements',
+              'Document cloud security policies and procedures'
+            ]
+          },
+          {
+            title: 'Incident Response and Recovery',
+            content: [
+              'Have a cloud-specific incident response plan',
+              'Understand your cloud provider\'s incident response procedures',
+              'Implement automated monitoring and alerting',
+              'Regularly test backup and recovery procedures',
+              'Maintain offline backups of critical cloud data'
             ]
           }
         ]
@@ -425,18 +737,19 @@ export default function AwarenessPage() {
     }
   ];
 
-  const videos = [
-  ];
-
   const categoryColors = {
     'Fraud Prevention': 'text-red-400 bg-red-900/20 border-red-500/20',
     'Social Engineering': 'text-orange-400 bg-orange-900/20 border-orange-500/20',
-    'Social Media': 'text-blue-400 bg-blue-900/20 border-blue-500/20',
+    'Digital Privacy': 'text-blue-400 bg-blue-900/20 border-blue-500/20',
+    'Device Security': 'text-cyan-400 bg-cyan-900/20 border-cyan-500/20',
+    'Financial Security': 'text-yellow-400 bg-yellow-900/20 border-yellow-500/20',
+    'Privacy Protection': 'text-indigo-400 bg-indigo-900/20 border-indigo-500/20',
     'Family Safety': 'text-green-400 bg-green-900/20 border-green-500/20',
     'Account Security': 'text-purple-400 bg-purple-900/20 border-purple-500/20',
     'Media Literacy': 'text-pink-400 bg-pink-900/20 border-pink-500/20',
-    'Mobile Security': 'text-cyan-400 bg-cyan-900/20 border-cyan-500/20',
-    'Financial Security': 'text-yellow-400 bg-yellow-900/20 border-yellow-500/20'
+    'Workplace Security': 'text-emerald-400 bg-emerald-900/20 border-emerald-500/20',
+    'Threat Protection': 'text-rose-400 bg-rose-900/20 border-rose-500/20',
+    'Cloud Security': 'text-violet-400 bg-violet-900/20 border-violet-500/20'
   };
 
   const handleDownloadPDF = () => {
@@ -479,7 +792,7 @@ ESSENTIAL CYBERSECURITY PRACTICES FOR PAKISTANI CITIZENS
 6. EMERGENCY CONTACTS
    ✓ FIA Cybercrime: 051-9106691
    ✓ Police Emergency: 15
-   ✓ CyberCellPakistan WhatsApp Support
+   ✓ CyberCellPakistan WhatsApp: +92 321 9848276
 
 For more information, visit: www.cybercellpakistan.org
     `;
@@ -504,8 +817,11 @@ For more information, visit: www.cybercellpakistan.org
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-            🎓 Awareness & Education Center
+          <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            <BookOpen className="inline-block h-12 w-12 mr-4 text-purple-400" />
+            <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              Awareness & Education Center
+            </span>
           </h1>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
             Stay informed and protected with our comprehensive cybersecurity education resources, researched and compiled by Software Engineering students.
@@ -522,7 +838,7 @@ For more information, visit: www.cybercellpakistan.org
         >
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
             <div>
-              <h2 className="text-2xl font-bold text-cyan-400 mb-2">📋 Cyber Safety Checklist</h2>
+              <h2 className="text-2xl font-bold text-cyan-400 mb-2">Cyber Safety Checklist</h2>
               <p className="text-gray-300">
                 Download our comprehensive safety checklist with essential cybersecurity practices for individuals and families.
               </p>
@@ -634,16 +950,18 @@ For more information, visit: www.cybercellpakistan.org
         >
           <h3 className="text-2xl font-bold text-purple-400 mb-4">Stay Updated with Latest Threats</h3>
           <p className="text-gray-300 mb-6">
-            Cybersecurity threats evolve constantly. Subscribe to our updates or follow our WhatsApp channel 
+            Cybersecurity threats evolve constantly. Follow our Instagram page 
             for the latest security alerts and educational content.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white rounded-lg font-semibold transition-colors">
-              Subscribe to Updates
-            </button>
-            <button className="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition-colors">
-              Join WhatsApp Channel
-            </button>
+          <div className="flex justify-center">
+            <a 
+              href="https://instagram.com/cybercell_pakistan" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-pink-500/25"
+            >
+              Follow on Instagram
+            </a>
           </div>
         </motion.div>
       </div>

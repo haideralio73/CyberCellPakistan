@@ -59,15 +59,15 @@ export default function TermsPage() {
     },
     {
       icon: DollarSign,
-      title: '5. Fees and Payments',
+      title: '5. Services and Support',
       content: [
-        'We charge minimal fees to keep services accessible:',
-        '• Free general guidance',
-        '• Low-cost private sessions (Rs. 100–500)',
+        'We provide free guidance and support:',
+        '• Free general guidance and consultation',
         '• Anonymous case file preparation assistance',
-        '• No hidden charges',
+        '• Emotional support and counseling referrals',
+        '• No charges for any basic or initial services',
         '',
-        'All payments are non-refundable once the session or service has been completed.'
+        'If your case requires specialized or extended services, any discussion of costs or fees will only happen after we have fully understood your situation and you have agreed to proceed. We never charge or discuss fees before talking to you about your case.'
       ]
     },
     {
